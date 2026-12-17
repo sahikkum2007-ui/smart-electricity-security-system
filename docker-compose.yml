@@ -1,0 +1,32 @@
+# GridShield — docker-compose configuration
+# Services: a single Flask container with a named volume for SQLite persistence.
+# Environment variables are set here for the demo; replace with real values or
+# use a .env file (docker compose --env-file .env up) before sharing.
+
+services:
+  gridshield:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      # Replace these before any non-demo deployment.
+      FLASK_SECRET_KEY: "replace-this-with-a-long-random-secret-before-sharing"
+      APP_ENCRYPTION_KEY: ""   # Leave blank to use demo key; set for production.
+      DATABASE_PATH: "instance/smartgrid.db"
+      DEMO_MODE: "true"
+      LOG_LEVEL: "INFO"
+    volumes:
+      # Named volume persists the SQLite database across container restarts.
+      - gridshield-data:/app/instance
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/me')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  gridshield-data:
+    driver: local

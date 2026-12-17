@@ -1,0 +1,110 @@
+[
+  {
+    "kind": "telemetry",
+    "message": "Routine meter reading received: 1.8 kWh",
+    "source": "meter-01",
+    "expected_severity": "LOW",
+    "expected_risk_min": 0,
+    "expected_risk_max": 20,
+    "scenario": "normal"
+  },
+  {
+    "kind": "telemetry",
+    "message": "Normal power consumption recorded: 2.4 kWh",
+    "source": "meter-02",
+    "expected_severity": "LOW",
+    "expected_risk_min": 0,
+    "expected_risk_max": 20,
+    "scenario": "normal"
+  },
+  {
+    "kind": "telemetry",
+    "message": "Off-peak consumption: 0.3 kWh (night rate window)",
+    "source": "meter-03",
+    "expected_severity": "LOW",
+    "expected_risk_min": 0,
+    "expected_risk_max": 20,
+    "scenario": "normal"
+  },
+  {
+    "kind": "integrity",
+    "message": "Unexpected checksum mismatch in meter packet from device",
+    "source": "meter-02",
+    "expected_severity": "HIGH",
+    "expected_risk_min": 70,
+    "expected_risk_max": 100,
+    "scenario": "suspicious"
+  },
+  {
+    "kind": "integrity",
+    "message": "Hash failure detected on firmware update package (v3.2.1)",
+    "source": "meter-04",
+    "expected_severity": "HIGH",
+    "expected_risk_min": 70,
+    "expected_risk_max": 100,
+    "scenario": "suspicious"
+  },
+  {
+    "kind": "integrity",
+    "message": "Modified packet received: sequence counter mismatch — possible replay detected",
+    "source": "gateway-01",
+    "expected_severity": "HIGH",
+    "expected_risk_min": 70,
+    "expected_risk_max": 100,
+    "scenario": "attack"
+  },
+  {
+    "kind": "login_anomaly",
+    "message": "Repeated failed authentication attempts observed on operator account",
+    "source": "gateway-01",
+    "expected_severity": "HIGH",
+    "expected_risk_min": 70,
+    "expected_risk_max": 100,
+    "scenario": "suspicious"
+  },
+  {
+    "kind": "login_anomaly",
+    "message": "Credential stuffing pattern detected: 47 attempts in 60 seconds from gateway",
+    "source": "gateway-02",
+    "expected_severity": "HIGH",
+    "expected_risk_min": 70,
+    "expected_risk_max": 100,
+    "scenario": "attack"
+  },
+  {
+    "kind": "login_anomaly",
+    "message": "Unknown login source: IP 192.168.99.254 not registered as a known gateway",
+    "source": "gateway-03",
+    "expected_severity": "HIGH",
+    "expected_risk_min": 70,
+    "expected_risk_max": 100,
+    "scenario": "attack"
+  },
+  {
+    "kind": "tamper",
+    "message": "Meter enclosure opened while service mode is inactive",
+    "source": "meter-01",
+    "expected_severity": "CRITICAL",
+    "expected_risk_min": 90,
+    "expected_risk_max": 100,
+    "scenario": "attack"
+  },
+  {
+    "kind": "tamper",
+    "message": "Enclosure seal broken on meter outside business hours (02:17 local time)",
+    "source": "meter-05",
+    "expected_severity": "CRITICAL",
+    "expected_risk_min": 90,
+    "expected_risk_max": 100,
+    "scenario": "attack"
+  },
+  {
+    "kind": "tamper",
+    "message": "Physical tamper sensor triggered: magnetic field anomaly detected on case",
+    "source": "meter-06",
+    "expected_severity": "CRITICAL",
+    "expected_risk_min": 90,
+    "expected_risk_max": 100,
+    "scenario": "attack"
+  }
+]

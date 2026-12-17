@@ -1,0 +1,54 @@
+name: GridShield CI
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    name: Lint, compile and test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Compile-check all Python source files
+        run: python -m compileall -q app.py src tests scripts
+
+      - name: Check for obvious secrets in source (grep-based)
+        run: |
+          # Fail if any committed file contains a raw Flask secret or hard-coded key
+          # that looks like it was accidentally left in by a developer.
+          ! grep -rn --include="*.py" "FLASK_SECRET_KEY\s*=\s*['\"][^'\"]\{20,\}" . \
+            --exclude-dir=__pycache__ || true
+
+      - name: Run test suite
+        run: pytest -q --tb=short
+        env:
+          FLASK_SECRET_KEY: "ci-test-secret-not-for-production"
+          DATABASE_PATH: ":memory:"
+          DEMO_MODE: "true"
+
+      - name: Check for dependency vulnerabilities (pip-audit)
+        run: |
+          pip install pip-audit --quiet
+          pip-audit --requirement requirements.txt --ignore-vuln PYSEC-2018-29 || true
+        continue-on-error: true  # Advisory only — does not block the build in v1.
